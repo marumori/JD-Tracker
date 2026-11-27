@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-HK" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HK Career OS 港職導航 — 香港專業人士搵工全流程系統</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-mark">HK</div>
+          <div class="brand-text">
+            <span class="brand-name">HK Career OS</span>
+            <span class="brand-sub">港職導航 · Professionals Only</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">搵工全流程 Workflow</div>
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-view="stage1"><span class="nav-step">01</span><span class="nav-label">CV Master (.md)</span><span class="nav-badge" id="badge-cv">未載入</span></button>
+        <button class="nav-item" data-view="stage2"><span class="nav-step">02</span><span class="nav-label">10秒 HRBP 扣分診斷</span><span class="nav-badge" id="badge-audit">—</span></button>
+        <button class="nav-item" data-view="stage3"><span class="nav-step">03</span><span class="nav-label">ATS 關鍵詞 &amp; 20 JD</span><span class="nav-badge" id="badge-titles">0/20</span></button>
+        <button class="nav-item" data-view="stage4"><span class="nav-step">04</span><span class="nav-label">按方向改 CV</span><span class="nav-badge" id="badge-tailor">0 份</span></button>
+        <button class="nav-item" data-view="stage5"><span class="nav-step">05</span><span class="nav-label">LinkedIn 同步對齊</span><span class="nav-badge" id="badge-align">待檢查</span></button>
+        <button class="nav-item" data-view="stage6"><span class="nav-step">06</span><span class="nav-label">每日巡檢 &amp; HK 搜尋</span><span class="nav-badge" id="badge-toapply">0 待申</span></button>
+        <button class="nav-item" data-view="stage7"><span class="nav-step">07</span><span class="nav-label">Dashboard Tracker</span><span class="nav-badge" id="badge-tracker">0</span></button>
+        <button class="nav-item" data-view="stage8"><span class="nav-step">08</span><span class="nav-label">AI 面試準備 Copilot</span><span class="nav-badge" id="badge-ai">Gemini</span></button>
+      </nav>
+
+      <div class="sidebar-section-label">生態圈整合 Ecosystem</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-view="settings"><span class="nav-step">⚙</span><span class="nav-label">Google Drive &amp; 多模型 AI</span><span class="nav-dot" id="driveStatusDot"></span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sync-mini" id="sidebarSyncStatus"><span class="status-pill local">本機儲存 Local</span></div>
+        <div class="footer-actions">
+          <button class="btn-icon" id="themeToggle" title="切換深色/淺色模式">◐</button>
+          <button class="btn-icon" id="quickBackupBtn" title="匯出完整備份 JSON">⇩</button>
+          <button class="btn-icon" id="quickDriveSyncBtn" title="立即同步至 Google Drive DB">☁</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+          <div>
+            <h1 class="page-title" id="pageTitle">01. Upload CV → Master Markdown</h1>
+            <p class="page-subtitle" id="pageSubtitle">所有變更均於 Dashboard 操作，Google Drive 與 Sheet 自動作為背後私密資料庫</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="align-indicator" id="globalAlignIndicator"><span class="dot"></span><span class="text">尚未建立 CV</span></div>
+          <button class="btn btn-secondary btn-sm" id="loadSampleBtn">載入香港範例</button>
+          <button class="btn btn-primary btn-sm" id="topSyncDriveBtn">同步 Google Drive</button>
+        </div>
+      </header>
+
+      <section class="view-section active" id="view-stage1">
+        <div class="bento-grid cols-3 mb-16">
+          <div class="card stat-card"><div class="stat-label">Master CV 狀態</div><div class="stat-value" id="s1Status">未匯入</div><div class="stat-meta" id="s1Updated">請上傳 .md/.txt 或貼上文字</div></div>
+          <div class="card stat-card"><div class="stat-label">字數 / 估算頁數</div><div class="stat-value" id="s1WordCount">0 字</div><div class="stat-meta" id="s1PageEst">香港專業 CV 建議 450–950 字 (1.5–2 頁)</div></div>
+          <div class="card stat-card"><div class="stat-label">版本快照</div><div class="stat-value" id="s1VersionCount">0 個版本</div><div class="stat-meta">自動同步至 Drive /01_CV_Master/cv-master.md</div></div>
+        </div>
+        <div class="card upload-zone mb-16" id="cvDropZone">
+          <input type="file" id="cvFileInput" accept=".txt,.md" hidden />
+          <div class="upload-inner">
+            <div class="upload-icon">↑</div>
+            <div class="upload-copy"><strong>拖放 .md / .txt CV 到此處，或直接複製現有 CV 文字貼入下方</strong><span>100% 瀏覽器本地轉換成結構化 cv-master.md</span></div>
+            <div class="upload-actions">
+              <button class="btn btn-primary btn-sm" id="pickFileBtn">選擇檔案</button>
+              <button class="btn btn-secondary btn-sm" id="downloadMasterMdBtn">下載 cv-master.md</button>
+              <button class="btn btn-secondary btn-sm" id="saveSnapshotBtn">儲存版本快照</button>
+            </div>
+          </div>
+        </div>
+        <div class="split-editor">
+          <div class="card editor-pane">
+            <div class="pane-header"><span class="pane-title">cv-master.md (單一真相來源)</span><div class="pane-tools"><button class="btn btn-ghost btn-xs" id="autoFormatMdBtn">自動結構化</button><button class="btn btn-ghost btn-xs" id="copyMasterMdBtn">複製 MD</button></div></div>
+            <textarea id="cvMasterEditor" class="code-textarea" placeholder="# Your Name&#10;Hong Kong SAR | HK Mobile | Professional Email | LinkedIn Profile"></textarea>
+          </div>
+          <div class="card preview-pane">
+            <div class="pane-header"><span class="pane-title">即時預覽 (ATS 純淨排版)</span><div class="pane-tools"><button class="btn btn-primary btn-xs" data-goto="stage2">下一步：10秒 HRBP 診斷 →</button></div></div>
+            <div id="cvMasterPreview" class="md-preview"><div class="empty-state">貼上 CV 或點擊右上角「載入香港範例」體驗完整自動化流程。</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view-section" id="view-stage2">
+        <div class="bento-grid cols-4 mb-16">
+          <div class="card stat-card"><div class="stat-label">10秒第一印象評分</div><div class="stat-value" id="auditScore">—</div><div class="stat-meta" id="auditGrade">先載入 cv-master.md</div></div>
+          <div class="card stat-card"><div class="stat-label">致命扣分位 (Critical)</div><div class="stat-value text-danger" id="auditCriticalCount">0</div><div class="stat-meta">香港 HRBP 10秒即篩走項目</div></div>
+          <div class="card stat-card"><div class="stat-label">優化建議 (Warning)</div><div class="stat-value text-warning" id="auditWarnCount">0</div><div class="stat-meta">Hiring Manager 關注指標</div></div>
+          <div class="card stat-card"><div class="stat-label">量化數據密度</div><div class="stat-value" id="auditMetricDensity">0%</div><div class="stat-meta">建議 ≥ 40% bullet 含數字/金額/%</div></div>
+        </div>
+        <div class="card toolbar-card mb-16">
+          <div class="toolbar-left">
+            <button class="btn btn-primary btn-sm" id="runAuditBtn">重新掃描 10秒扣分位</button>
+            <button class="btn btn-secondary btn-sm" id="runAiAuditBtn">用已選 AI 深度 HRBP 診斷</button>
+            <button class="btn btn-ghost btn-sm" id="copyAuditPromptBtn">複製 HK HRBP Prompt</button>
+          </div>
+          <div class="toolbar-right"><button class="btn btn-primary btn-sm" data-goto="stage3">下一步：ATS 關鍵詞 &amp; 20 JD →</button></div>
+        </div>
+        <div class="bento-grid cols-2">
+          <div class="card"><div class="pane-header"><span class="pane-title">香港 HRBP / Hiring Manager 10秒檢視清單</span><span class="pill-count" id="auditPassSummary">0 通過</span></div><div class="card-body" id="auditFindingsList"><div class="empty-state">點擊「重新掃描 10秒扣分位」開始分析。</div></div></div>
+          <div class="card"><div class="pane-header"><span class="pane-title">AI 深度點評與逐句改寫</span><span class="pill-count" id="auditActiveModelBadge">Gemini 免費版</span></div><div class="card-body"><div id="aiAuditOutput" class="ai-box"><p class="muted">點擊「用已選 AI 深度 HRBP 診斷」即可直接於 Dashboard 呼叫 Gemini 免費版（或 Claude / GPT / Grok）逐句改寫。</p></div></div></div>
+        </div>
+      </section>
+
+      <section class="view-section" id="view-stage3">
+        <div class="bento-grid cols-3 mb-16">
+          <div class="card stat-card"><div class="stat-label">系統推算年資</div><div class="stat-value" id="s3YearsExp">—</div><div class="stat-meta" id="s3SeniorityBand">根據 CV 履歷年份計算</div></div>
+          <div class="card stat-card"><div class="stat-label">識別核心領域</div><div class="stat-value" id="s3PrimaryDomain">—</div><div class="stat-meta" id="s3SubDomains">香港職位市場對口賽道</div></div>
+          <div class="card stat-card"><div class="stat-label">已選目標方向</div><div class="stat-value" id="s3SelectedCount">0 / 20</div><div class="stat-meta">勾選後自動帶入改 CV 及每日巡檢</div></div>
+        </div>
+        <div class="card mb-16">
+          <div class="pane-header"><span class="pane-title">香港求職門檻設定 (Salary Gate &amp; 排除條件)</span><button class="btn btn-primary btn-xs" id="saveGatesBtn">儲存門檻設定</button></div>
+          <div class="card-body"><div class="form-grid cols-4">
+            <div class="field"><label>最低月薪 (HK$/月)</label><input type="number" id="gateSalaryMin" class="input" value="60000" /></div>
+            <div class="field"><label>目標年假 (AL 日數)</label><input type="number" id="gateAlMin" class="input" value="20" /></div>
+            <div class="field"><label>排除職稱關鍵詞</label><input type="text" id="gateExcludeTitles" class="input" value="Compliance/MLRO, Security Engineer, SOC Analyst" /></div>
+            <div class="field"><label>排除公司名單</label><input type="text" id="gateExcludeCompanies" class="input" placeholder="e.g. Company A, Company B" /></div>
+          </div></div>
+        </div>
+        <div class="card mb-16">
+          <div class="pane-header"><span class="pane-title">提取的 ATS 核心關鍵詞</span><div class="pane-tools"><button class="btn btn-secondary btn-xs" id="reanalyzeAtsBtn">重新分析</button><button class="btn btn-ghost btn-xs" id="copyKeywordsBtn">複製關鍵詞</button></div></div>
+          <div class="card-body" id="atsKeywordsContainer"><div class="empty-state">載入 CV 後自動提取核心關鍵詞。</div></div>
+        </div>
+        <div class="card">
+          <div class="pane-header">
+            <span class="pane-title">20 個香港市場 Good-Fit JD Titles</span>
+            <div class="pane-tools">
+              <select id="domainOverrideSelect" class="input-sm">
+                <option value="auto">自動偵測香港賽道</option>
+                <option value="risk_grc">Tech Risk / Operational Resilience / TPRM / GRC</option>
+                <option value="banking_fin">Banking / Finance / Asset Mgmt / FinTech</option>
+                <option value="tech_product">Tech / Product / Data / Engineering</option>
+                <option value="corp_consulting">Corporate Strategy / Consulting / Transformation</option>
+                <option value="commercial_ops">Commercial / BD / Operations / HRBP</option>
+              </select>
+              <button class="btn btn-primary btn-xs" data-goto="stage4">按已選方向改 CV →</button>
+            </div>
+          </div>
+          <div class="table-wrap"><table class="data-table"><thead><tr><th style="width:42px;">選取</th><th>#</th><th>HK JD Title</th><th>定位分層</th><th>香港職級參考</th><th>典型香港僱主</th><th>匹配度</th><th>操作</th></tr></thead><tbody id="jdTitlesBody"><tr><td colspan="8" class="empty-cell">請先於 Stage 01 載入 CV</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="view-section" id="view-stage4">
+        <div class="card toolbar-card mb-16">
+          <div class="toolbar-left flex-wrap">
+            <select id="tailorTargetSelect" class="input-sm" style="min-width:250px;"><option value="">選擇目標 JD Title</option></select>
+            <input type="text" id="tailorCompanyInput" class="input-sm" placeholder="目標公司名稱" />
+            <button class="btn btn-secondary btn-sm" id="forkFromMasterBtn">由 Master CV 複製</button>
+            <button class="btn btn-primary btn-sm" id="aiTailorBtn">AI 一鍵客製改寫</button>
+            <button class="btn btn-secondary btn-sm" id="saveTailoredBtn">儲存客製版本</button>
+          </div>
+          <div class="toolbar-right"><button class="btn btn-ghost btn-sm" id="copyTailorPromptBtn">複製 Prompt</button><button class="btn btn-secondary btn-sm" id="printTailoredBtn">列印 ATS PDF</button></div>
+        </div>
+        <div class="bento-grid cols-2 mb-16">
+          <div class="card"><div class="pane-header"><span class="pane-title">貼上目標職位 JD</span><span class="pill-count" id="jdMatchScoreBadge">匹配度 —</span></div><div class="card-body"><textarea id="targetJdInput" class="code-textarea sm-height" placeholder="貼上完整 JD..."></textarea></div></div>
+          <div class="card"><div class="pane-header"><span class="pane-title">ATS 關鍵詞覆蓋分析 (Gap Analysis)</span><button class="btn btn-ghost btn-xs" id="injectMissingKwBtn">+ 標註缺漏詞</button></div><div class="card-body" id="tailorGapBox"><div class="empty-state">於左側貼上 JD 檢視缺口。</div></div></div>
+        </div>
+        <div class="split-editor">
+          <div class="card editor-pane"><div class="pane-header"><span class="pane-title">客製化 CV (cv-tailored.md)</span><div class="pane-tools"><button class="btn btn-ghost btn-xs" id="downloadTailoredMdBtn">下載 .md</button><button class="btn btn-primary btn-xs" id="pushTailoredToTrackerBtn">+ 新增到 Tracker</button></div></div><textarea id="cvTailoredEditor" class="code-textarea"></textarea></div>
+          <div class="card preview-pane"><div class="pane-header"><span class="pane-title">已儲存客製版本庫 &amp; 預覽</span><select id="savedTailoredList" class="input-xs"><option value="">選擇已儲存版本...</option></select></div><div id="cvTailoredPreview" class="md-preview"><div class="empty-state">編輯左側客製化 CV 時即時顯示預覽。</div></div></div>
+        </div>
+      </section>
+
+      <section class="view-section" id="view-stage5">
+        <div class="bento-grid cols-3 mb-16">
+          <div class="card stat-card"><div class="stat-label">CV ↔ LinkedIn 對齊狀態</div><div class="stat-value" id="alignStatusVal">待同步</div><div class="stat-meta" id="alignLastSync">未曾確認同步</div></div>
+          <div class="card stat-card"><div class="stat-label">偵測到的差異項目</div><div class="stat-value" id="alignDiffCount">0 項</div><div class="stat-meta">確保職稱、年份、公司名 100% 一致</div></div>
+          <div class="card stat-card"><div class="stat-label">背景審查防錯 (HK BGC)</div><div class="stat-value" id="alignBgcStatus">待檢核</div><div class="stat-meta">香港金融機構背景審查核對</div></div>
+        </div>
+        <div class="card toolbar-card mb-16">
+          <div class="toolbar-left"><button class="btn btn-primary btn-sm" id="generateLinkedinBtn">由 cv-master.md 生成 LinkedIn 文案</button><button class="btn btn-secondary btn-sm" id="markLinkedinSyncedBtn">✓ 確認已更新 LinkedIn (鎖定基準)</button></div>
+          <div class="toolbar-right"><button class="btn btn-ghost btn-sm" id="downloadLinkedinMdBtn">下載 linkedin-profile.md</button><button class="btn btn-primary btn-sm" data-goto="stage6">下一步：每日巡檢 &amp; 搜尋 →</button></div>
+        </div>
+        <div class="bento-grid cols-2">
+          <div class="card"><div class="pane-header"><span class="pane-title">建議 LinkedIn 內容（100% 對齊 Master CV）</span><button class="btn btn-ghost btn-xs" id="copyAllLinkedinBtn">全部複製</button></div><div class="card-body" id="linkedinGeneratedBox"><div class="empty-state">點擊上方按鈕生成 LinkedIn 文案。</div></div></div>
+          <div class="card"><div class="pane-header"><span class="pane-title">Alignment Guard 變更追蹤</span><span class="pill-count">防止 CV 與 LinkedIn 落差</span></div><div class="card-body" id="linkedinDiffBox"><div class="empty-state">鎖定基準後，每次修改 cv-master.md 都會自動標示差異。</div></div></div>
+        </div>
+      </section>
+
+      <section class="view-section" id="view-stage6">
+        <div class="card mb-16">
+          <div class="pane-header"><span class="pane-title">待申請高匹配職位佇列 (To Apply Queue)</span><div class="pane-tools"><button class="btn btn-primary btn-xs" id="addToApplyBtn">+ 新增待申請職位</button><button class="btn btn-secondary btn-xs" id="logPatrolBtn">+ 記錄 Patrol Log</button></div></div>
+          <div class="table-wrap"><table class="data-table"><thead><tr><th>#</th><th>公司 &amp; 職稱</th><th>Fit Score</th><th>薪酬 / 年假門檻</th><th>ATS 缺口 / 基準</th><th>操作</th></tr></thead><tbody id="toApplyTableBody"><tr><td colspan="6" class="empty-cell">暫無待申請職位。</td></tr></tbody></table></div>
+        </div>
+        <div class="card mb-16">
+          <div class="pane-header"><span class="pane-title">香港 LinkedIn Boolean &amp; 多渠道搜尋生成器</span><button class="btn btn-secondary btn-xs" id="importSelectedTitlesBtn">帶入 Stage 03 已選職稱</button></div>
+          <div class="card-body">
+            <div class="form-grid cols-3 mb-12">
+              <div class="field"><label>目標職稱關鍵詞 (逗號分隔)</label><input type="text" id="searchTitlesInput" class="input" placeholder="e.g. Technology Risk Manager, Operational Resilience" /></div>
+              <div class="field"><label>必須包含關鍵詞 (AND)</label><input type="text" id="searchMustInput" class="input" placeholder="e.g. HKMA OR Banking OR FinTech" /></div>
+              <div class="field"><label>排除關鍵詞 (NOT)</label><input type="text" id="searchExcludeInput" class="input" value="Intern, Graduate, Junior, Engineer, SOC" /></div>
+            </div>
+            <div class="form-grid cols-3 mb-12">
+              <div class="field"><label>發布時間範圍</label><select id="searchTimeFilter" class="input"><option value="r86400">過去 24 小時</option><option value="r604800" selected>過去 7 天</option><option value="r2592000">過去 30 天</option></select></div>
+              <div class="field"><label>工作模式</label><select id="searchWorkMode" class="input"><option value="">全部</option><option value="3">Hybrid</option><option value="2">Remote</option><option value="1">Onsite</option></select></div>
+              <div class="field"><label>目標公司 (找香港 HRBP)</label><input type="text" id="searchCompanyTarget" class="input" placeholder="輸入目標企業名稱" /></div>
+            </div>
+            <button class="btn btn-primary btn-sm" id="buildSearchLinksBtn">生成香港搜尋連結</button>
+          </div>
+        </div>
+        <div class="bento-grid cols-2 mb-16">
+          <div class="card"><div class="pane-header"><span class="pane-title">1. LinkedIn Jobs (Hong Kong SAR)</span></div><div class="card-body"><div class="code-box" id="outLinkedinBoolean">點擊上方按鈕產生 Boolean 字串...</div><div class="mt-12 flex-gap"><a class="btn btn-primary btn-sm" id="linkLinkedinJobs" href="#" target="_blank" rel="noopener">開啟 LinkedIn 搜尋 ↗</a><button class="btn btn-ghost btn-sm" data-copy="outLinkedinBoolean">複製</button></div></div></div>
+          <div class="card"><div class="pane-header"><span class="pane-title">2. JobsDB HK &amp; 官網 ATS X-Ray</span></div><div class="card-body"><div class="code-box" id="outAtsXray">直接搜尋企業官網隱藏職位...</div><div class="mt-12 flex-gap"><a class="btn btn-primary btn-sm" id="linkJobsdb" href="#" target="_blank" rel="noopener">JobsDB HK ↗</a><a class="btn btn-secondary btn-sm" id="linkAtsXray" href="#" target="_blank" rel="noopener">官網 ATS X-Ray ↗</a><a class="btn btn-secondary btn-sm" id="linkRecruiterXray" href="#" target="_blank" rel="noopener">找香港 HRBP ↗</a></div></div></div>
+        </div>
+        <div class="card"><div class="pane-header"><span class="pane-title">巡檢紀錄 (Patrol Log)</span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>執行時間 (HKT)</th><th>結果</th><th>已檢查來源</th><th>未檢查</th><th>改動數</th><th>摘要</th></tr></thead><tbody id="patrolLogBody"><tr><td colspan="6" class="empty-cell">尚未有巡檢紀錄。</td></tr></tbody></table></div></div>
+      </section>
+
+      <section class="view-section" id="view-stage7">
+        <div class="bento-grid cols-5 mb-16">
+          <div class="card stat-card"><div class="stat-label">總申請數</div><div class="stat-value" id="tTotal">0</div></div>
+          <div class="card stat-card"><div class="stat-label">進行中 (Active)</div><div class="stat-value" id="tActive">0</div></div>
+          <div class="card stat-card"><div class="stat-label">面試階段</div><div class="stat-value text-accent" id="tInterview">0</div></div>
+          <div class="card stat-card"><div class="stat-label">面試轉化率</div><div class="stat-value" id="tRate">0%</div></div>
+          <div class="card stat-card"><div class="stat-label">待跟進 (&gt;7日)</div><div class="stat-value text-warning" id="tStale">0</div></div>
+        </div>
+        <div class="card toolbar-card mb-16">
+          <div class="toolbar-left flex-wrap">
+            <button class="btn btn-primary btn-sm" id="addRoleBtn">+ 新增申請職位</button>
+            <input type="text" id="trackerSearchInput" class="input-sm" placeholder="搜尋公司 / 職稱 / Agency..." />
+            <select id="trackerStageFilter" class="input-sm"><option value="all">全部階段</option><option value="Wishlist">Wishlist</option><option value="Applied">Applied</option><option value="HR Screen">HR Screen</option><option value="Hiring Manager">Hiring Manager</option><option value="Case / Panel">Case / Panel</option><option value="Final / Offer">Final / Offer</option><option value="Rejected">Rejected</option><option value="Ghosted / Withdrawn">Ghosted / Withdrawn</option></select>
+            <select id="trackerChannelFilter" class="input-sm"><option value="all">全部渠道</option><option value="官網 Direct">官網 Direct</option><option value="LinkedIn">LinkedIn</option><option value="Agency / Headhunter">Agency / Headhunter</option><option value="JobsDB">JobsDB</option><option value="Referral">Referral</option></select>
+          </div>
+          <div class="toolbar-right"><div class="segmented"><button class="seg-btn active" id="viewTableBtn">表格</button><button class="seg-btn" id="viewBoardBtn">看板</button></div><button class="btn btn-secondary btn-sm" id="exportCsvBtn">匯出 CSV</button></div>
+        </div>
+        <div class="card" id="trackerTableCard"><div class="table-wrap"><table class="data-table"><thead><tr><th>公司 &amp; 職稱</th><th>目前階段</th><th>申請渠道</th><th>Agency / Contact</th><th>申請日期</th><th>最後更新</th><th>JD 存檔</th><th>操作</th></tr></thead><tbody id="trackerTableBody"><tr><td colspan="8" class="empty-cell">尚未有申請紀錄，按「+ 新增申請職位」開始追蹤。</td></tr></tbody></table></div></div>
+        <div class="kanban-board hidden" id="trackerBoardView"></div>
+      </section>
+
+      <section class="view-section" id="view-stage8">
+        <div class="card toolbar-card mb-16">
+          <div class="toolbar-left flex-wrap">
+            <select id="prepRoleSelect" class="input-sm" style="min-width:260px;"><option value="">選擇 Tracker 中的職位</option></select>
+            <select id="prepModeSelect" class="input-sm">
+              <option value="hr_screen">HR Screen 電話初篩模擬 &amp; 談薪</option>
+              <option value="hiring_manager">Hiring Manager 深度面試 &amp; 30-60-90 計劃</option>
+              <option value="case_panel">Case Study / Panel 簡報架構與刁鑽追問</option>
+              <option value="followup_email">撰寫英文 Thank-You / Follow-up Email</option>
+              <option value="custom">自訂問題 (問 AI 任何求職/談判策略)</option>
+            </select>
+            <button class="btn btn-primary btn-sm" id="runPrepAiBtn">執行 AI 準備</button>
+            <button class="btn btn-ghost btn-sm" id="copyPrepPromptBtn">複製完整 Prompt</button>
+          </div>
+          <div class="toolbar-right"><span class="pill-count" id="prepActiveProviderPill">Gemini 免費版</span></div>
+        </div>
+        <div class="card mb-16"><div class="pane-header"><span class="pane-title">自訂提問 / 補充面試背景 (選填)</span></div><div class="card-body"><textarea id="prepCustomInput" class="input textarea-sm" placeholder="輸入你想問 AI 的具體面試或談薪策略..."></textarea></div></div>
+        <div class="card">
+          <div class="pane-header"><span class="pane-title">AI 面試教練回覆</span><div class="pane-tools"><button class="btn btn-ghost btn-xs" id="copyPrepOutputBtn">複製回覆</button><button class="btn btn-secondary btn-xs" id="savePrepToNoteBtn">存入該職位面試筆記</button></div></div>
+          <div class="card-body"><div id="prepOutputBox" class="ai-box"><div class="empty-state">選擇上方職位與模式，點擊「執行 AI 準備」直接於 Dashboard 備戰。</div></div></div>
+        </div>
+      </section>
+
+      <section class="view-section" id="view-settings">
+        <div class="bento-grid cols-2">
+          <div class="card">
+            <div class="pane-header"><span class="pane-title">Google Drive &amp; Sheet 資料庫連接</span><span class="pill-count" id="settingsDriveBadge">未連接</span></div>
+            <div class="card-body">
+              <p class="muted mb-12">所有修改均在 Dashboard 進行，Google Sheet 僅作背後資料庫（含 Tracker A:Y、To Apply、Status History、Patrol Log）。</p>
+              <div class="field mb-12"><label>Google Apps Script Web App URL</label><input type="url" id="driveWebhookUrl" class="input" placeholder="貼上你部署好的 Apps Script Web App URL" /></div>
+              <div class="field mb-12"><label>安全密鑰 (Passphrase)</label><input type="password" id="drivePassphrase" class="input" placeholder="預設：hk-career-os-2026" /></div>
+              <div class="action-row"><button class="btn btn-primary btn-sm" id="saveDriveConfigBtn">儲存並測試連線</button><button class="btn btn-secondary btn-sm" id="syncAllToDriveBtn">推送至 Google Drive DB</button><button class="btn btn-ghost btn-sm" id="pullFromDriveBtn">由 Drive 還原</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="pane-header"><span class="pane-title">多模型 AI 引擎 (預設 Gemini 免費版)</span><span class="pill-count">BYOK 私密本機存儲</span></div>
+            <div class="card-body">
+              <div class="field mb-12"><label>選擇 AI 模型供應商</label><select id="aiProviderSelect" class="input"><option value="gemini_free">Gemini 免費版 (Default · gemini-2.5-flash)</option><option value="gemini_pro">Gemini 付費版 (gemini-2.5-pro)</option><option value="claude">Anthropic Claude (claude-3-5-sonnet-latest)</option><option value="openai">OpenAI ChatGPT (gpt-4o-mini / gpt-4o)</option><option value="grok">xAI Grok (grok-2-latest)</option></select></div>
+              <div class="field mb-12"><label>API Key (僅存於你的瀏覽器)</label><input type="password" id="aiApiKeyInput" class="input" placeholder="貼上免費 Google AI Studio Key 或其他供應商 Key..." /></div>
+              <div class="field mb-12"><label>自訂模型名稱 (選填)</label><input type="text" id="aiCustomModelInput" class="input" placeholder="例如：gpt-4o 或 gemini-2.5-flash" /></div>
+              <div class="action-row"><button class="btn btn-primary btn-sm" id="saveAiConfigBtn">儲存 AI 引擎設定</button></div>
+            </div>
+          </div>
+          <div class="card"><div class="pane-header"><span class="pane-title">資料備份與還原 (JSON)</span></div><div class="card-body"><div class="action-row"><button class="btn btn-secondary btn-sm" id="exportJsonBtn">匯出 workspace.json</button><button class="btn btn-secondary btn-sm" id="importJsonTriggerBtn">匯入 workspace.json</button><input type="file" id="importJsonInput" accept=".json" hidden /><button class="btn btn-danger-ghost btn-sm" id="resetAllDataBtn">重設全部資料</button></div></div></div>
+          <div class="card"><div class="pane-header"><span class="pane-title">GitHub × Cloudflare Pages × Payhip</span></div><div class="card-body"><ul class="clean-list"><li><strong>$0 託管：</strong>純靜態架構直接推送 GitHub 連結 Cloudflare Pages 即可免費上線。</li><li><strong>Payhip 打包：</strong>從 Google Drive 下載資料夾即為完整 ZIP 數碼產品。</li><li><strong>完全私密：</strong>CV、薪金、JD 及筆記 100% 存於個人瀏覽器與個人 Google Drive。</li></ul></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+  <aside class="slide-drawer hidden" id="roleDrawer" aria-hidden="true">
+    <div class="drawer-header"><div><h2 class="drawer-title" id="drawerHeading">新增申請職位</h2><p class="drawer-sub">修改後自動寫入 Dashboard 及 Google Sheet Database</p></div><button class="btn-icon" id="closeDrawerBtn">✕</button></div>
+    <div class="drawer-body">
+      <input type="hidden" id="dRoleId" />
+      <div class="drawer-section">
+        <div class="drawer-section-title">基本資料 &amp; 狀態</div>
+        <div class="form-grid cols-2">
+          <div class="field"><label>公司名稱 *</label><input type="text" id="dCompany" class="input" /></div>
+          <div class="field"><label>職位名稱 *</label><input type="text" id="dTitle" class="input" /></div>
+          <div class="field"><label>目前階段</label><select id="dStage" class="input"><option value="Wishlist">Wishlist</option><option value="Applied">Applied</option><option value="HR Screen">HR Screen</option><option value="Hiring Manager">Hiring Manager</option><option value="Case / Panel">Case / Panel</option><option value="Final / Offer">Final / Offer</option><option value="Rejected">Rejected</option><option value="Ghosted / Withdrawn">Ghosted / Withdrawn</option></select></div>
+          <div class="field"><label>申請渠道</label><select id="dChannel" class="input"><option value="官網 Direct">官網 Direct</option><option value="LinkedIn">LinkedIn</option><option value="Agency / Headhunter">Agency / Headhunter</option><option value="JobsDB">JobsDB</option><option value="Referral">Referral</option></select></div>
+          <div class="field"><label>職位連結 URL</label><input type="url" id="dJobUrl" class="input" placeholder="貼上職位連結" /></div>
+          <div class="field"><label>客製 CV 版本</label><input type="text" id="dCvVersion" class="input" /></div>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <div class="drawer-section-title">Recruiter / Agency / Contact Point</div>
+        <div class="form-grid cols-2">
+          <div class="field"><label>Agency / 團隊</label><input type="text" id="dAgency" class="input" list="hkAgenciesList" /><datalist id="hkAgenciesList"><option value="Direct HRBP / In-house TA"></option><option value="Michael Page HK"></option><option value="Robert Walters HK"></option><option value="Randstad HK"></option><option value="Hays HK"></option><option value="Robert Half HK"></option><option value="Adecco HK"></option></datalist></div>
+          <div class="field"><label>聯絡人姓名</label><input type="text" id="dContactName" class="input" /></div>
+          <div class="field"><label>聯絡方式</label><input type="text" id="dContactInfo" class="input" /></div>
+          <div class="field"><label>地點 &amp; 薪酬區間</label><input type="text" id="dCompLoc" class="input" /></div>
+        </div>
+      </div>
+      <div class="drawer-section">
+        <div class="drawer-section-title">Timeline 時間軸</div>
+        <div class="form-grid cols-3 mb-8">
+          <div class="field"><label>申請日期</label><input type="date" id="dAppliedDate" class="input" /></div>
+          <div class="field"><label>最後更新</label><input type="date" id="dLastUpdate" class="input" /></div>
+          <div class="field"><label>下次跟進 / 面試日</label><input type="date" id="dNextAction" class="input" /></div>
+        </div>
+        <div class="timeline-add-row"><input type="text" id="dTimelineEntryInput" class="input input-sm" placeholder="新增時間軸紀錄..." /><button class="btn btn-secondary btn-sm" id="addTimelineBtn" type="button">+ 新增</button></div>
+        <ul class="timeline-list" id="dTimelineList"></ul>
+      </div>
+      <div class="drawer-section"><div class="drawer-section-title">完整 JD 存檔</div><textarea id="dJdText" class="code-textarea sm-height" placeholder="貼上完整 JD，面試前直接帶入 Stage 08 AI 備戰..."></textarea></div>
+      <div class="drawer-section">
+        <div class="drawer-section-title">各階段面試筆記</div>
+        <div class="field mb-8"><label>HR Screen 筆記</label><textarea id="dNoteHr" class="input textarea-sm"></textarea></div>
+        <div class="field mb-8"><label>Hiring Manager 筆記</label><textarea id="dNoteHm" class="input textarea-sm"></textarea></div>
+        <div class="field mb-8"><label>Case Study / Panel 筆記</label><textarea id="dNoteCase" class="input textarea-sm"></textarea></div>
+        <div class="field"><label>Final Round &amp; Offer 筆記</label><textarea id="dNoteFinal" class="input textarea-sm"></textarea></div>
+      </div>
+    </div>
+    <div class="drawer-footer"><button class="btn btn-danger-ghost btn-sm" id="deleteRoleBtn" type="button">刪除此紀錄</button><div class="flex-gap"><button class="btn btn-secondary btn-sm" id="cancelDrawerBtn" type="button">取消</button><button class="btn btn-primary btn-sm" id="saveRoleBtn" type="button">儲存並更新儀表板</button></div></div>
+  </aside>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <div id="printContainer" class="print-only"></div>
+
+  <script src="js/hk-engine.js"></script>
+  <script src="js/ai-router.js"></script>
+  <script src="js/drive-sync.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
